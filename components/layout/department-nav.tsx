@@ -34,7 +34,6 @@ export function DepartmentNav() {
                     : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-medium"
                 }`}
               >
-                {item.icon && <item.icon className="w-3.5 h-3.5 text-secondary" />}
                 <span>{item.label}</span>
               </Link>
             );
