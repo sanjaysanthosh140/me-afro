@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Award, Flame, Lock, ShieldCheck, Star } from "lucide-react";
+import { Award, Lock, ShieldCheck } from "lucide-react";
 
 const DESKTOP_LINKS = [
-  { label: "Best Sellers", href: "/search?collection=best-sellers", matchKey: "best-sellers", icon: Flame },
-  { label: "5-Star Rated", href: "/search?collection=five-star-rated", matchKey: "five-star-rated", icon: Star },
+  { label: "Best Sellers", href: "/search?collection=best-sellers", matchKey: "best-sellers" },
+  { label: "5-Star Rated", href: "/search?collection=five-star-rated", matchKey: "five-star-rated" },
   { label: "New Arrivals", href: "/search?collection=new-arrivals", matchKey: "new-arrivals" },
   { label: "Artisanal Crafts", href: "/category/artisanal-crafts", matchKey: "/category/artisanal-crafts" },
   { label: "Fashion & Beauty", href: "/category/womens-clothing", matchKey: "/category/womens-clothing" },
