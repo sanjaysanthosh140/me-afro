@@ -38,7 +38,7 @@ export function OrderSummary() {
 
   return (
     <>
-      <aside className="bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/60 shadow-sm lg:sticky lg:top-28 space-y-4">
+      <aside className="hidden md:block bg-surface-container-lowest rounded-2xl p-5 border border-outline-variant/60 shadow-sm lg:sticky lg:top-28 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="font-display font-bold text-[18px] text-on-surface">
             Order Summary

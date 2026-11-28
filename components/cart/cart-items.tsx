@@ -45,15 +45,16 @@ export function CartItems() {
       )}
 
       {/* Select All Header */}
-      <div className="bg-surface-container-lowest rounded-xl px-4 py-3 border border-outline-variant/50 flex items-center justify-between gap-3">
-        <label className="inline-flex items-center gap-2.5 cursor-pointer text-[14px] font-bold text-on-surface">
+      <div className="flex items-center justify-between gap-3 border-b border-outline-variant/50 bg-transparent px-1 py-2.5 md:rounded-xl md:border md:bg-surface-container-lowest md:px-4 md:py-3">
+        <label className="inline-flex items-center gap-2.5 cursor-pointer text-[13px] md:text-[14px] font-semibold text-on-surface">
           <input
             type="checkbox"
             checked={allSelected}
             onChange={(e) => toggleSelectAll(e.target.checked)}
             className="w-4 h-4 accent-primary rounded cursor-pointer"
           />
-          <span>
+          <span className="md:hidden">All</span>
+          <span className="hidden md:inline">
             Select all items ({selectedCount}/{cart.length})
           </span>
         </label>
@@ -64,7 +65,7 @@ export function CartItems() {
       </div>
 
       {/* Cart Item Rows */}
-      <div className="space-y-3">
+      <div className="space-y-0 md:space-y-3">
         {cart.map((item) => {
           const catalogProduct = getProductBySlug(item.slug);
           const discount = calcDiscountPercent(item.price, item.compareAtPrice);
@@ -73,10 +74,10 @@ export function CartItems() {
             <article
               key={item.key}
               data-testid={`cart-row-${item.key}`}
-              className="bg-surface-container-lowest rounded-xl p-3.5 sm:p-4 border border-outline-variant/50 shadow-xs space-y-3"
+              className="bg-surface-container-lowest border-b border-outline-variant/50 px-1 py-3 space-y-2.5 md:space-y-3 md:rounded-xl md:border md:p-4 md:shadow-xs"
             >
               {/* Guild Row */}
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-outline-variant/30 text-[12px]">
+              <div className="hidden md:flex items-center justify-between gap-2 pb-2 border-b border-outline-variant/30 text-[12px]">
                 <div className="flex items-center gap-2 font-bold text-on-surface">
                   <Store className="w-4 h-4 text-primary" />
                   <span>{item.guildName}</span>
@@ -87,18 +88,18 @@ export function CartItems() {
                 </span>
               </div>
 
-              <div className="flex gap-3 sm:gap-4 items-start">
+              <div className="flex items-start gap-2.5 md:gap-4">
                 <input
                   type="checkbox"
                   checked={item.selected}
                   onChange={() => toggleSelectItem(item.key)}
                   aria-label={`Select ${item.title}`}
-                  className="mt-2 w-4 h-4 accent-primary rounded cursor-pointer shrink-0"
+                  className="mt-1.5 md:mt-2 h-4 w-4 accent-primary rounded cursor-pointer shrink-0"
                 />
 
                 <Link
                   href={`/product/${item.slug}`}
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden bg-surface-container-low shrink-0 border border-outline-variant/40"
+                  className="h-[78px] w-[78px] md:h-24 md:w-24 rounded-md md:rounded-lg overflow-hidden bg-surface-container-low shrink-0 border border-outline-variant/40"
                 >
                   <img
                     src={item.image}
@@ -108,10 +109,10 @@ export function CartItems() {
                 </Link>
 
                 <div className="min-w-0 flex-1 space-y-2">
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start justify-between gap-1.5">
                     <Link
                       href={`/product/${item.slug}`}
-                      className="font-semibold text-[13px] sm:text-[14px] text-on-surface hover:text-primary line-clamp-2"
+                      className="font-medium text-[12px] md:text-[14px] leading-4 md:leading-5 text-on-surface hover:text-primary line-clamp-2"
                     >
                       {item.title}
                     </Link>
@@ -155,9 +156,9 @@ export function CartItems() {
                   )}
 
                   {/* Price & Qty Controls Row */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 md:pt-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-display font-extrabold text-[18px] text-primary">
+                      <span className="font-sans font-bold text-[16px] md:text-[18px] text-on-surface">
                         {formatMoney(item.price)}
                       </span>
                       {item.compareAtPrice && (
@@ -172,7 +173,7 @@ export function CartItems() {
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 md:gap-3">
                       <button
                         type="button"
                         onClick={() => saveForLater(item.key)}
@@ -188,7 +189,7 @@ export function CartItems() {
                           onClick={() => updateQuantity(item.key, item.quantity - 1)}
                           aria-label="Decrease quantity"
                           data-testid={`qty-minus-${item.key}`}
-                          className="p-1.5 hover:bg-surface-container rounded-l-lg cursor-pointer"
+                          className="grid h-9 w-9 place-items-center hover:bg-surface-container rounded-l-lg cursor-pointer touch-manipulation"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
@@ -203,7 +204,7 @@ export function CartItems() {
                           onClick={() => updateQuantity(item.key, item.quantity + 1)}
                           aria-label="Increase quantity"
                           data-testid={`qty-plus-${item.key}`}
-                          className="p-1.5 hover:bg-surface-container rounded-r-lg cursor-pointer"
+                          className="grid h-9 w-9 place-items-center hover:bg-surface-container rounded-r-lg cursor-pointer touch-manipulation"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>

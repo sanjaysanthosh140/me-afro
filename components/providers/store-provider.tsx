@@ -92,25 +92,27 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (!hydrated) return;
+    void cartApi.persistCart(cart);
+  }, [cart, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    void cartApi.persistSaved(savedItems);
+  }, [savedItems, hydrated]);
+
+  useEffect(() => {
     if (!toastMessage) return;
     const timer = window.setTimeout(() => setToastMessage(null), 3200);
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
   const syncCart = useCallback((updater: (prev: CartItem[]) => CartItem[]) => {
-    setCart((prev) => {
-      const next = updater(prev);
-      void cartApi.persistCart(next);
-      return next;
-    });
+    setCart(updater);
   }, []);
 
   const syncSaved = useCallback((updater: (prev: SavedCartItem[]) => SavedCartItem[]) => {
-    setSavedItems((prev) => {
-      const next = updater(prev);
-      void cartApi.persistSaved(next);
-      return next;
-    });
+    setSavedItems(updater);
   }, []);
 
   const addToCart = useCallback(

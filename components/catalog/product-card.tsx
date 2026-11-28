@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { MouseEvent } from "react";
 import { Check, ShoppingCart, Star } from "lucide-react";
 import { calcDiscountPercent } from "@/lib/format";
 import { useStore } from "@/components/providers/store-provider";
@@ -23,6 +24,11 @@ export function ProductCard({ product, compact = false, onProductClick }: Produc
   const { openQuickAdd, formatMoney } = useStore();
   const discount = calcDiscountPercent(product.price, product.compareAtPrice);
   const badgeClass = BADGE_CLASSES[product.badgeTone ?? "secondary"];
+  const handleQuickAdd = (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    openQuickAdd(product);
+  };
 
   return (
     <article className="group relative flex flex-col bg-surface-container-lowest rounded-lg p-1 md:rounded-xl md:p-2 transition-all duration-200 md:hover:shadow-xl md:hover:-translate-y-0.5 border border-outline-variant/30">
@@ -49,7 +55,8 @@ export function ProductCard({ product, compact = false, onProductClick }: Produc
 
         <button
           type="button"
-          onClick={() => openQuickAdd(product)}
+          onClick={handleQuickAdd}
+          aria-haspopup="dialog"
           className="hidden md:block absolute bottom-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity bg-surface-container-lowest/95 backdrop-blur-xs text-on-surface px-3 py-1 rounded-full text-[11px] font-semibold shadow-md whitespace-nowrap cursor-pointer"
         >
           Quick Options
@@ -112,10 +119,11 @@ export function ProductCard({ product, compact = false, onProductClick }: Produc
 
           <button
             type="button"
-            onClick={() => openQuickAdd(product)}
+            onClick={handleQuickAdd}
+            aria-haspopup="dialog"
             aria-label={`Quick add ${product.title}`}
             data-testid={`quick-add-${product.slug}`}
-            className="w-8 h-8 rounded-full bg-surface-container-low hover:bg-primary hover:text-on-primary text-on-surface flex items-center justify-center transition-colors shadow-xs border border-outline-variant/40 shrink-0 cursor-pointer"
+            className="h-10 w-10 touch-manipulation rounded-full bg-surface-container-low hover:bg-primary hover:text-on-primary text-on-surface flex items-center justify-center transition-colors shadow-xs border border-outline-variant/40 shrink-0 cursor-pointer active:scale-95"
           >
             <ShoppingCart className="w-4 h-4" />
           </button>

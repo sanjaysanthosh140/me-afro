@@ -15,9 +15,9 @@ export function CartPageView() {
   const recommended = PRODUCTS.slice(1, 6);
 
   return (
-    <div className="w-full pb-20 md:pb-8">
+    <div className="w-full pb-24 md:pb-8 font-sans">
       {/* Breadcrumbs */}
-      <div className="bg-surface-container-lowest border-b border-outline-variant/40 px-3 md:px-4 lg:px-10 py-3">
+      <div className="hidden md:block bg-surface-container-lowest border-b border-outline-variant/40 px-3 md:px-4 lg:px-10 py-3">
         <div className="max-w-[1440px] mx-auto">
           <Breadcrumbs
             items={[{ label: "Home", href: "/" }, { label: "Shopping Cart" }]}
@@ -65,8 +65,9 @@ export function CartPageView() {
         ) : (
           /* Filled Cart Layout matching Stitch f027ec0c & Mobile Reference */
           <div className="space-y-5">
-            <h1 className="font-display text-[22px] sm:text-[26px] font-bold text-on-surface">
-              Shopping Cart ({cartCount})
+            <h1 className="font-sans md:font-display text-[20px] sm:text-[26px] font-bold text-on-surface">
+              <span className="md:hidden">Cart</span>
+              <span className="hidden md:inline">Shopping Cart</span> ({cartCount})
             </h1>
 
             <ShippingProgress />
